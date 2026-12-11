@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { API_BASE_URL } from "../api";
 import "./Login.css";
 
 function Login({ goBack, loginSuccess, goRegister }) {
@@ -25,7 +26,7 @@ function Login({ goBack, loginSuccess, goRegister }) {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/users/login",
+        `${API_BASE_URL}/api/users/login`,
         {
           method: "POST",
           headers: {
@@ -45,7 +46,7 @@ function Login({ goBack, loginSuccess, goRegister }) {
           JSON.stringify(data.user)
         );
 
-        setMessage("Login successful! 🎉");
+        setMessage("Login successful! ðŸŽ‰");
 
         console.log("Logged in user:", data.user);
 
@@ -76,11 +77,11 @@ function Login({ goBack, loginSuccess, goRegister }) {
           type="button"
           onClick={goBack}
         >
-          ← Back
+          â† Back
         </button>
 
         <div className="login-logo">
-          🏠
+          ðŸ 
         </div>
 
         <h1>KirayaHub</h1>

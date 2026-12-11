@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { API_BASE_URL } from "../api";
 import "./Register.css";
 
 function Register({ goBack, registerSuccess }) {
@@ -27,7 +28,7 @@ function Register({ goBack, registerSuccess }) {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/users/register",
+        `${API_BASE_URL}/api/users/register`,
         {
           method: "POST",
           headers: {
@@ -45,7 +46,7 @@ function Register({ goBack, registerSuccess }) {
         return;
       }
 
-      setMessage("Account created successfully! 🎉");
+      setMessage("Account created successfully! ðŸŽ‰");
 
       setTimeout(() => {
         registerSuccess("login");
@@ -67,10 +68,10 @@ function Register({ goBack, registerSuccess }) {
           type="button"
           onClick={goBack}
         >
-          ← Back
+          â† Back
         </button>
 
-        <h1>🏠 KirayaHub</h1>
+        <h1>ðŸ  KirayaHub</h1>
         <h2>Create Account</h2>
 
         <form onSubmit={handleRegister}>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { API_BASE_URL } from "../api";
 import "./Signup.css";
 
 function Signup({ goBack, signupSuccess }) {
@@ -68,7 +69,7 @@ function Signup({ goBack, signupSuccess }) {
     setMessage("Creating account...");
 
     try {
-      const response = await fetch("http://localhost:5000/api/users/signup", {
+      const response = await fetch(`${API_BASE_URL}/api/users/signup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -88,7 +89,7 @@ function Signup({ goBack, signupSuccess }) {
         return;
       }
 
-      setMessage("Account created successfully! 🎉");
+      setMessage("Account created successfully! ðŸŽ‰");
 
       setTimeout(() => {
         signupSuccess?.();
@@ -104,8 +105,8 @@ function Signup({ goBack, signupSuccess }) {
   return (
     <div className="signup-page">
       <div className="signup-card">
-        <button type="button" onClick={goBack}>← Back</button>
-        <div className="logo">🏠</div>
+        <button type="button" onClick={goBack}>â† Back</button>
+        <div className="logo">ðŸ </div>
         <h1>KirayaHub</h1>
         <p className="subtitle">Rent anything, anytime</p>
         <h2>Create Account</h2>
@@ -138,7 +139,7 @@ function Signup({ goBack, signupSuccess }) {
             </div>
           )}
 
-          {otpVerified && <p className="verified">✓ Phone verified</p>}
+          {otpVerified && <p className="verified">âœ“ Phone verified</p>}
 
           <label>Password</label>
           <input name="password" type="password" placeholder="Create password"
@@ -155,7 +156,7 @@ function Signup({ goBack, signupSuccess }) {
           <div className="upload-box">
             <input id="aadhaarPhoto" type="file" accept="image/*"
               onChange={(e) => setAadhaarPhoto(e.target.files[0] || null)} required />
-            {aadhaarPhoto && <p>✓ {aadhaarPhoto.name}</p>}
+            {aadhaarPhoto && <p>âœ“ {aadhaarPhoto.name}</p>}
           </div>
 
           <button type="submit" className="signup-btn" disabled={loading}>

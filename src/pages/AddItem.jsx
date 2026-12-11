@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { API_BASE_URL } from "../api";
 import "./AddItem.css";
 
 function AddItem({ goBack }) {
@@ -31,7 +32,7 @@ function AddItem({ goBack }) {
         <div className="add-item-card">
           <h2>Please login first</h2>
           <button type="button" onClick={goBack}>
-            ← Back
+            â† Back
           </button>
         </div>
       </div>
@@ -42,11 +43,11 @@ function AddItem({ goBack }) {
     return (
       <div className="add-item-page">
         <div className="add-item-card">
-          <h2>❌ Access Denied</h2>
+          <h2>âŒ Access Denied</h2>
           <p>Only renters and admins can add items.</p>
 
           <button type="button" onClick={goBack}>
-            ← Back
+            â† Back
           </button>
         </div>
       </div>
@@ -106,7 +107,7 @@ function AddItem({ goBack }) {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/items/add",
+        `${API_BASE_URL}/api/items/add`,
         {
           method: "POST",
           headers: {
@@ -137,7 +138,7 @@ function AddItem({ goBack }) {
         return;
       }
 
-      setMessage("Item added successfully! 🎉");
+      setMessage("Item added successfully! ðŸŽ‰");
 
       setFormData({
         itemName: "",
@@ -182,10 +183,10 @@ function AddItem({ goBack }) {
           onClick={goBack}
           disabled={loading}
         >
-          ← Back
+          â† Back
         </button>
 
-        <h1>➕ Add Rental Item</h1>
+        <h1>âž• Add Rental Item</h1>
 
         <p>List your item on KirayaHub</p>
 
@@ -218,7 +219,7 @@ function AddItem({ goBack }) {
             <option value="Other">Other</option>
           </select>
 
-          <label>Rent Per Day ₹</label>
+          <label>Rent Per Day â‚¹</label>
 
           <input
             type="number"
@@ -230,7 +231,7 @@ function AddItem({ goBack }) {
             required
           />
 
-          <label>Security Deposit ₹</label>
+          <label>Security Deposit â‚¹</label>
 
           <input
             type="number"
@@ -263,7 +264,7 @@ function AddItem({ goBack }) {
 
           {image && (
             <p className="selected-file">
-              ✓ {image.name}
+              âœ“ {image.name}
             </p>
           )}
 
